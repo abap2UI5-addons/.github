@@ -8,19 +8,23 @@ Ready-to-use SAP tools, reusable UI components and integrations for [abap2UI5](h
 
 | Try it | What to explore |
 | --- | --- |
+| [Basis Tools](https://abap2ui5-addons.github.io/app-basis-tools/) | Search for background jobs and open the log of a cancelled billing run. |
+| [SQL Console](https://abap2ui5-addons.github.io/app-sql-console/) | Run a query against sample messages in T100. |
+| [Admin Cockpit](https://abap2ui5-addons.github.io/app-admin-cockpit/) | Compare two apps and investigate a delivery error. |
+| [Interface Monitor](https://abap2ui5-addons.github.io/app-interface-monitor/) | Correct a customer number and reprocess a failed order. |
 | [Custom Controls](https://abap2ui5-addons.github.io/custom-controls/) | Explore charts, a signature pad and other interactive controls. |
 | [Report Converter](https://abap2ui5-addons.github.io/abap-cloud-gui/playground) | Convert a classic ABAP report into an abap2UI5 app. Start with a [sample report](https://abap2ui5-addons.github.io/abap-cloud-gui/samples). |
 
-The apps below run against an SAP system. Follow the links for setup instructions, screenshots and examples.
+The four app demos use sample data in your browser. No SAP login is required. Reload to reset the data.
 
 ## Apps
 
-| Project | What it does | Get started |
-| --- | --- | --- |
-| [Basis Tools](https://github.com/abap2UI5-addons/app-basis-tools) | Inspect tables, jobs, locks, transports, IDocs and dumps. | [Tools](https://github.com/abap2UI5-addons/app-basis-tools#tools) |
-| [SQL Console](https://github.com/abap2UI5-addons/app-sql-console) | Run SQL queries, browse results and revisit previous queries. | [Usage](https://github.com/abap2UI5-addons/app-sql-console#usage) |
-| [Admin Cockpit](https://github.com/abap2UI5-addons/app-admin-cockpit) | Investigate app usage, slow sessions, errors and security settings. | [Screenshots](https://github.com/abap2UI5-addons/app-admin-cockpit#screenshots) |
-| [Interface Monitor](https://github.com/abap2UI5-addons/app-interface-monitor) | Inspect failed messages, correct the payload and retry processing. **In development.** | [Example](https://github.com/abap2UI5-addons/app-interface-monitor#an-example) |
+| Project | What it does | Get started | Browser |
+| --- | --- | --- | --- |
+| [Basis Tools](https://github.com/abap2UI5-addons/app-basis-tools) | Inspect tables, jobs, locks, transports, IDocs and dumps. | [Tools](https://github.com/abap2UI5-addons/app-basis-tools#tools) | [Demo](https://abap2ui5-addons.github.io/app-basis-tools/) |
+| [SQL Console](https://github.com/abap2UI5-addons/app-sql-console) | Run SQL queries, browse results and revisit previous queries. | [Usage](https://github.com/abap2UI5-addons/app-sql-console#usage) | [Demo](https://abap2ui5-addons.github.io/app-sql-console/) |
+| [Admin Cockpit](https://github.com/abap2UI5-addons/app-admin-cockpit) | Investigate app usage, slow sessions, errors and security settings. | [Screenshots](https://github.com/abap2UI5-addons/app-admin-cockpit#screenshots) | [Demo](https://abap2ui5-addons.github.io/app-admin-cockpit/) |
+| [Interface Monitor](https://github.com/abap2UI5-addons/app-interface-monitor) | Inspect failed messages, correct the payload and retry processing. **In development.** | [Example](https://github.com/abap2UI5-addons/app-interface-monitor#an-example) | [Demo](https://abap2ui5-addons.github.io/app-interface-monitor/) |
 
 **Inside Basis Tools** · [Background Jobs](https://github.com/abap2UI5-addons/app-basis-tools#background-jobs) · [Application Log](https://github.com/abap2UI5-addons/app-basis-tools#application-log) · [IDocs](https://github.com/abap2UI5-addons/app-basis-tools#idocs) · [Short Dumps](https://github.com/abap2UI5-addons/app-basis-tools#short-dumps) · [Approval Inbox](https://github.com/abap2UI5-addons/app-basis-tools#approval-inbox)
 
