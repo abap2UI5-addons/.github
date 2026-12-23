@@ -8,7 +8,7 @@ Ready-to-use SAP tools, reusable UI components and integrations for [abap2UI5](h
 
 | Try it | What to explore |
 | --- | --- |
-| [Basis Tools](https://abap2ui5-addons.github.io/app-basis-tools/) | Search for background jobs and open the log of a cancelled billing run. |
+| [Basis Tools](https://abap2ui5-addons.github.io/app-basis-tools/) | Explore 15 tools, from table maintenance and transports to IDocs and workflow approvals. |
 | [SQL Console](https://abap2ui5-addons.github.io/app-sql-console/) | Run a query against sample messages in T100. |
 | [Admin Cockpit](https://abap2ui5-addons.github.io/app-admin-cockpit/) | Compare two apps and investigate a delivery error. |
 | [Interface Monitor](https://abap2ui5-addons.github.io/app-interface-monitor/) | Correct a customer number and reprocess a failed order. |
