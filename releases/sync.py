@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import tags as git_tags
+import runtime_gate
 
 ROOT = Path(__file__).resolve().parent
 ORG = "abap2UI5-addons"
@@ -168,10 +169,17 @@ def propose(name, base, parent, edits, tag):
     number = str(pr[0]["number"])
     state = json.loads(run("gh", "pr", "view", number, "-R", repo, "--json",
                            "headRefOid,baseRefOid,mergeStateStatus,reviewDecision,statusCheckRollup"))
-    if state["headRefOid"] == head and state["baseRefOid"] == parent and green(state):
+    exact = state["headRefOid"] == head and state["baseRefOid"] == parent
+    if exact and green(state):
         run("gh", "pr", "merge", number, "-R", repo, "--squash", "--match-head-commit", head)
         print(repo, "merged", number)
     else:
+        if (exact and name == runtime_gate.CONSUMER and
+                any(c.get("conclusion") == "FAILURE" for c in state["statusCheckRollup"])):
+            retried = runtime_gate.retry(repo, branch, head, tag, api, run)
+            if retried:
+                print(repo, "retrying failed jobs", retried)
+                return
         print(repo, "awaiting checks or review", number)
 
 
@@ -216,6 +224,9 @@ def sync(apply, audit):
                 if edits:
                     pending.append(name)
                     if apply:
+                        if name == runtime_gate.CONSUMER and not runtime_gate.available(tag):
+                            print(name, "waiting for", runtime_gate.PACKAGE, tag)
+                            continue
                         propose(name, row["branch"], commit, edits, tag)
                 else:
                     repo = f"{ORG}/{name}"

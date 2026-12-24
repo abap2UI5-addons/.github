@@ -74,3 +74,17 @@ namespace builds to finish. Inspect the source commit on each generated
 branch. An unchanged output tree can retain an earlier source commit.
 Keep Job Finder aligned with its own dependency file. Run the checks before
 merging new pins.
+
+## Delayed npm publication
+
+Only abap-cloud-gui selects @abap2ui5/node-runtime from the new core pin.
+The updater checks that exact public npm version before opening or merging
+its update. A 404 defers this consumer until the next poll. Registry errors
+fail the run after other consumers have been processed. The recorded
+1.153.0 baseline retains its existing 1.152.0 test exception.
+
+After publication, a verified sync PR can retry failed report2UI5 jobs when
+the latest attempt logged a missing matching runtime version. The limit is
+three total attempts per run. Other failures require investigation. The
+DEPS_TOKEN needs Actions write access to rerun failed jobs in abap-cloud-gui.
+The read-only audit never retries jobs.
