@@ -4,7 +4,7 @@ Ready-to-use SAP tools, reusable UI components and integrations for [abap2UI5](h
 
 [Browser demos](#browser-demos) · [Apps](#apps) · [UI development](#ui-development) · [Embedding](#embedding) · [Integration](#integration) · [Installation](#installation)
 
-[Roadmap and pilot tests](https://github.com/abap2UI5-addons/.github/blob/main/ROADMAP.md) · [Compatibility inventory](https://github.com/abap2UI5-addons/.github/blob/main/releases/MATRIX.md)
+[Roadmap and pilot tests](https://github.com/abap2UI5-addons/.github/blob/main/ROADMAP.md) · [Compatibility inventory](https://github.com/abap2UI5-addons/.github/blob/main/releases/MATRIX.md) · [Core rollout status](https://github.com/abap2UI5-addons/.github/actions/workflows/core-sync.yml)
 
 ## Browser demos
 
