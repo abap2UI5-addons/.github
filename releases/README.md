@@ -88,3 +88,12 @@ the latest attempt logged a missing matching runtime version. The limit is
 three total attempts per run. Other failures require investigation. The
 DEPS_TOKEN needs Actions write access to rerun failed jobs in abap-cloud-gui.
 The read-only audit never retries jobs.
+
+## Rollout status
+
+Open the latest [core sync run](https://github.com/abap2UI5-addons/.github/actions/workflows/core-sync.yml)
+and read its summary. During rollout the table covers every direct consumer
+and links to its workflows, update PR or retry. The matrix has a separate
+status. Green runs can still have pending updates. A scheduled poll with
+no version change skips repository checks. Dispatch an audit for a fresh
+tag count. The same summary prints locally outside GitHub Actions.

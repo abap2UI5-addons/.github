@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import tags as git_tags
 import runtime_gate
+from rollout import Report
 
 ROOT = Path(__file__).resolve().parent
 ORG = "abap2UI5-addons"
@@ -165,7 +166,7 @@ def propose(name, base, parent, edits, tag):
         result = api(f"{prefix}/pulls", head=branch, base=base, title=title,
                      body=f"Synchronise with https://github.com/{CORE}/releases/tag/{tag}.")
         print(result["html_url"])
-        return
+        return f'[PR opened]({result["html_url"]})'
     number = str(pr[0]["number"])
     state = json.loads(run("gh", "pr", "view", number, "-R", repo, "--json",
                            "headRefOid,baseRefOid,mergeStateStatus,reviewDecision,statusCheckRollup"))
@@ -173,14 +174,19 @@ def propose(name, base, parent, edits, tag):
     if exact and green(state):
         run("gh", "pr", "merge", number, "-R", repo, "--squash", "--match-head-commit", head)
         print(repo, "merged", number)
+        return f"[PR #{number} merged](https://github.com/{repo}/pull/{number})"
     else:
         if (exact and name == runtime_gate.CONSUMER and
                 any(c.get("conclusion") == "FAILURE" for c in state["statusCheckRollup"])):
             retried = runtime_gate.retry(repo, branch, head, tag, api, run)
             if retried:
                 print(repo, "retrying failed jobs", retried)
-                return
+                return f"[Retrying failed jobs](https://github.com/{repo}/actions/runs/{retried})"
         print(repo, "awaiting checks or review", number)
+        failed = any(c.get("conclusion") in ("FAILURE", "CANCELLED", "TIMED_OUT")
+                     for c in state["statusCheckRollup"])
+        reason = "Check failed" if failed else "Waiting for checks or review"
+        return f"[{reason} · PR #{number}](https://github.com/{repo}/pull/{number})"
 
 
 def inventory(rows, commits, tag, downport_core):
@@ -199,16 +205,29 @@ def inventory(rows, commits, tag, downport_core):
     return {"releases/" + p.name: p.read_text() for p in (baseline, variants, ROOT / "MATRIX.md")}
 
 
-def sync(apply, audit):
+def sync(apply, audit, publish=False):
+    report = Report()
+    try:
+        reconcile(apply, audit, report)
+    finally:
+        if publish:
+            report.publish()
+
+
+def reconcile(apply, audit, report):
     tag, tags = release()
+    report.target = tag
     print("Published core", tag, tags[tag], flush=True)
     rows = json.loads((ROOT / "baseline.json").read_text())
     current = next(r["core"] for r in rows if r["repo"] == "ui-toolkit")
+    report.matrix = f"Recorded {current}"
     if version_tuple(current) > version_tuple(tag):
         raise ValueError("Core release moved backwards")
     if apply and current == tag:
+        report.matrix += " · no version change, run an audit to verify tags"
         print("The matrix already records this version. Use --audit to verify all tags.")
         return
+    report.states = {r["repo"]: "Not checked" for r in rows if r["core"]}
     commits = {}
     pending = []
     failures = []
@@ -223,11 +242,13 @@ def sync(apply, audit):
                 print(name, commit, list(edits) or "aligned", flush=True)
                 if edits:
                     pending.append(name)
+                    report.states[name] = "Pin update required"
                     if apply:
                         if name == runtime_gate.CONSUMER and not runtime_gate.available(tag):
+                            report.states[name] = f"Waiting for {runtime_gate.PACKAGE}@{tag}"
                             print(name, "waiting for", runtime_gate.PACKAGE, tag)
                             continue
-                        propose(name, row["branch"], commit, edits, tag)
+                        report.states[name] = propose(name, row["branch"], commit, edits, tag)
                 else:
                     repo = f"{ORG}/{name}"
                     downport = ".github/abaplint/abap_702.jsonc" in files
@@ -250,9 +271,16 @@ def sync(apply, audit):
                             git_tags.create(repo, missing, api)
                         else:
                             pending.append(name)
+                    report.states[name] = ("Missing tags" if missing and not apply
+                                           else "Tagged · " + ", ".join(targets))
                     commits[name] = targets
             except (ValueError, KeyError, subprocess.CalledProcessError) as error:
                 print(name, str(error), flush=True)
+                report.states[name] = "Blocked · see workflow log"
+                if isinstance(error, ValueError) and "missing successful workflows" in str(error):
+                    report.states[name] = "Waiting for successful branch checks"
+                if isinstance(error, ValueError) and "702 does not descend" in str(error):
+                    report.states[name] = "Waiting for matching 702 downport"
                 failures.append(name)
     if failures:
         raise RuntimeError(f"Check these repositories: {failures}")
@@ -263,7 +291,8 @@ def sync(apply, audit):
         return
     if current != tag and apply:
         parent = run("git", "rev-parse", "HEAD", cwd=ROOT)
-        propose(".github", "main", parent, inventory(rows, commits, tag, tags[tag + "-702"]), tag)
+        report.matrix = "Updating inventory · see workflow log"
+        report.matrix = propose(".github", "main", parent, inventory(rows, commits, tag, tags[tag + "-702"]), tag)
 
 
 if __name__ == "__main__":
@@ -272,4 +301,4 @@ if __name__ == "__main__":
     mode.add_argument("--apply", action="store_true")
     mode.add_argument("--audit", action="store_true")
     args = parser.parse_args()
-    sync(args.apply, args.audit)
+    sync(args.apply, args.audit, publish=True)
