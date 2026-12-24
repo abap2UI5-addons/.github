@@ -15,4 +15,4 @@ checks and scripts), its `AGENTS.md` and its `README.md`. An addon that needs
 a different text keeps a file of its own, and that file wins.
 
 The shared CI of the addons is not here: the reusable workflows live in
-[rap-ext](https://github.com/abap2UI5-addons/rap-ext/blob/main/.github/ci/README.md).
+[rap-runtime](https://github.com/abap2UI5-addons/rap-runtime/blob/main/.github/ci/README.md).

@@ -1,0 +1,24 @@
+name: Addon pilot feedback
+description: Report a compatibility problem or a pilot result
+body:
+  - type: markdown
+    attributes:
+      value: Do not include production data, credentials or private system URLs. Report security issues privately.
+  - type: input
+    id: versions
+    attributes:
+      label: Addon and framework versions or commits
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: SAP release, ABAP language version and UI5 version
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, expected result and observed result
+    validations:
+      required: true
