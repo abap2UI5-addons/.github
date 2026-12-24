@@ -4,6 +4,46 @@
 `node releases/check.mjs --remote` to verify them, then `node releases/bundle.mjs`
 for the six-project Standard and Cloud check.
 
+## Following abap2UI5
+
+The [sync workflow](../.github/workflows/core-sync.yml) runs twice an hour.
+The latest published, stable abap2UI5 release defines the version. Both the
+plain tag and its -702 counterpart must resolve before updates begin. The
+workflow creates lightweight Git tags matching the framework. It never
+publishes GitHub Releases or moves existing tags. Application and tool package versions
+are independent of the ABAP dependency.
+
+The scope is every direct ABAP consumer in [baseline.json](baseline.json),
+including the examples in embed-ui5-control. A null core excludes the
+JavaScript-only embed-webcomponent. Add new consumers to the inventory
+with their default branch and the common version.
+
+Each run inspects the default branches. It changes only the framework
+dependency, the corresponding unit runner and pinned framework checkouts
+where present. It opens one PR per changed repository using the organisation
+DEPS_TOKEN, so that ordinary PR checks run. A subsequent run merges only
+an exact match for the expected patch on an unchanged base, after checks
+and required reviews. Failed or missing checks, or an edited update branch,
+require investigation. A closed PR is never reopened automatically.
+
+A green build on the default branch is required before tagging. For projects
+with a 702 downport, the corresponding workflow must also pass and the
+downport commit must have the default branch commit as its first parent.
+The plain X.Y.Z tag points to the checked source, and X.Y.Z-702 points to
+that generated downport. A partial push can be resumed. A conflict with
+a recorded revision requires investigation. The MCP endpoint checks
+framework tags with read-only permissions. Its API version is separate.
+
+After the consumers align, a separate PR records their commits and updates
+the matrix. The matrix remains at its last verified version during rollout.
+The six-project check reads its framework tag from that matrix. The plain 702 test follows the tagged sources. The namespace
+and feature tests below remain separate, reproducible regression fixtures.
+
+Once the matrix has caught up, scheduled runs only check the upstream release.
+Run the workflow manually with Apply off for a read-only audit. Locally,
+use an authenticated GitHub CLI and run `python3 releases/sync.py --audit`.
+Run `python3 -m unittest discover -s releases` for offline tests.
+
 ## Reproducing the branch checks
 
 Run `python3 releases/variants.py` from the repository root with Python 3.9+,
@@ -17,7 +57,7 @@ and app-sql-console. The resulting 14 distinct combinations are covered below.
 
 | Branch | Consumers | Dependencies |
 |---|---|---|
-| 702 | Basis Tools, SQL Console, ABAP Cloud GUI | Toolkit 702 and core 1.153.0-702 |
+| 702 | Basis Tools, SQL Console, ABAP Cloud GUI | Toolkit 702 and the matching downported core |
 | standard-#z2ui5#, cloud-#z2ui5#, 702-#z2ui5# | Same three projects for each target | Matching namespace of both toolkit and core |
 | feat/job-finder | Basis Tools | Toolkit feat/job-finder with the job step and variant APIs |
 | claude/exciting-goodall-7ikyun | Basis Tools | Toolkit main |
@@ -34,13 +74,3 @@ namespace builds to finish. Inspect the source commit on each generated
 branch. An unchanged output tree can retain an earlier source commit.
 Keep Job Finder aligned with its own dependency file. Run the checks before
 merging new pins.
-
-## UI Toolkit v1.0.0
-
-See the [release notes](ui-toolkit-1.0.0.md). To rebuild all five source
-archives, use a full UI Toolkit clone containing the commits in the notes.
-Run `python3 releases/toolkit.py /path/to/ui-toolkit /path/to/output` from
-this checkout at the release preparation commit. In the output directory,
-run `sha256sum -c SHA256SUMS.txt`. Compare with the published checksums
-when available. The archive builder reads Git objects directly and includes
-the license notices in each variant. It does not publish a release.

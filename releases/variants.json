@@ -3,8 +3,8 @@
   "702": {
     "core": "d96721487fa1b5d06773dc88e083977601136b88",
     "ui-toolkit": "94e8a732acbf45cbaa9e2b79bdc10ccd9d34d9d9",
-    "app-basis-tools": "04baf569633017bef8ef79122521ef60d25647e2",
-    "app-sql-console": "08cea81e791e88dfbaf041a7a379fdc0b3c0fc58",
+    "app-basis-tools": "c29262637c6e8c34caab1559ab25535a188642e2",
+    "app-sql-console": "83a24d060db376140205ed81ebdbf281a9bd712b",
     "abap-cloud-gui": "50455503187beb487230ec912350ecbc6f7a8d2b"
   },
   "standard-#z2ui5#": {

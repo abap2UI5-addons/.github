@@ -10,154 +10,168 @@
     "dependencies": [
       "abap2UI5-addons/ui-toolkit"
     ],
-    "release": "v1.0.0"
+    "release": "v1.0.0",
+    "downport": "50455503187beb487230ec912350ecbc6f7a8d2b"
   },
   {
     "repo": "app-admin-cockpit",
     "branch": "main",
-    "commit": "6c1bb68f6849ff0bbe1a5f888d0a5d5d204fa505",
+    "commit": "1b1b89bba0e693a7db02aab646fe2d31e005c2d2",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "17b6e1e12fc34c8db3981b43c385a0ee8e0b7529"
   },
   {
     "repo": "app-basis-tools",
     "branch": "main",
-    "commit": "bdc1bbeac6abf1037a74a28dfcded15faaa593e7",
+    "commit": "364b5debf9026b74d3c3bd9cabaab322ffb31360",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [
       "abap2UI5-addons/ui-toolkit"
     ],
-    "release": null
+    "release": null,
+    "downport": "c29262637c6e8c34caab1559ab25535a188642e2"
   },
   {
     "repo": "app-interface-monitor",
     "branch": "main",
-    "commit": "13e89c49084c8077abcab4abed59daa78c1cc75f",
+    "commit": "a556007d0c9c8c313e2f58c1802edcf76992d1a0",
     "stage": "experimental",
     "cloud": true,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "6adb5c1684d038f3d056ef5b29a04bd5ecb5fe5f"
   },
   {
     "repo": "app-sql-console",
     "branch": "main",
-    "commit": "56ebd449cfa9edeb1a6112bbe72606c2b54d9f6c",
+    "commit": "239e5ae83f69108c645cc096e4650219863c7034",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "1.152.0",
+    "core": "1.153.0",
     "dependencies": [
       "abap2UI5-addons/ui-toolkit"
     ],
-    "release": "1.134.0"
+    "release": "1.134.0",
+    "downport": "83a24d060db376140205ed81ebdbf281a9bd712b"
   },
   {
     "repo": "config-management",
     "branch": "main",
-    "commit": "b4094633b38bdfc4886dc981f8cbab18c13f0a2f",
+    "commit": "5c50309701ccde3f2619854a8c0310a632a53bc4",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "dbeb798b528959e2ffd9bf3c7bf3d7ef6cec7af7"
   },
   {
     "repo": "connector-http",
     "branch": "standard",
-    "commit": "d2214572e3e5eccce8e869d887cedf5d0c0d088c",
+    "commit": "62820f52869d5a59caf8f93d5a164503f2da8577",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "56349912cfb60716a31fd98a168a8c223237a1e6"
   },
   {
     "repo": "connector-rfc",
     "branch": "main",
-    "commit": "f6d0b65891a1aabf2d81f957fc4f1138a2c3d684",
+    "commit": "fa546b008d62dc5c4cde4b82d41af0172d57d802",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": "1.139.0"
+    "release": "1.139.0",
+    "downport": "fb310f34e397434b128871f68cb8ed3e0efb5b66"
   },
   {
     "repo": "custom-controls",
     "branch": "main",
-    "commit": "6d4915dd1d15ca9411ae0ba860b1c5729f6bc92f",
+    "commit": "cf5be9804eae54aa6488197e65b0c7ef57f1f027",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": "1.151.0-702"
+    "release": "1.151.0-702",
+    "downport": "265e7f8da04ee6d8238c180891bb24e39617a264"
   },
   {
     "repo": "customer-frontend-extension",
     "branch": "main",
-    "commit": "ec77692f43b621b2157cad5ba0f4f23d5faaf59c",
+    "commit": "577318e615eca6e2f923059b2ed1056028a954cc",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": "1.151.0-702"
+    "release": "1.151.0-702",
+    "downport": "5a75c697eaf6899442ef27613806fec677ebb966"
   },
   {
     "repo": "embed-excel",
     "branch": "main",
-    "commit": "cee343196a8d2adaeb77b2c1e42243679b4f3bca",
+    "commit": "d5eb767c8a350242da93c1a3db846439b656caa0",
     "stage": "prototype",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "03afdc693d37e76b6d8c30a0f18cee2123d39a8c"
   },
   {
     "repo": "embed-mobile",
     "branch": "main",
-    "commit": "75592e5740de2ac887414d6fb28f3393b981e630",
+    "commit": "7498ad761e540f8519dbb6d95a51fb3d81e22f98",
     "stage": "prototype",
     "cloud": false,
     "nw702": false,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": null
   },
   {
     "repo": "embed-teams",
     "branch": "main",
-    "commit": "5347c69d56f184b8e99739620a4c612b069cd110",
+    "commit": "511abe9aea2df3af5368473b3604c1284516ff74",
     "stage": "prototype",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "1766df64903fa7bad265c9ba12e4e7b728e722f3"
   },
   {
     "repo": "embed-ui5-control",
     "branch": "main",
-    "commit": "3bc2279657f4ef968b2fdef52b005f49474656f6",
+    "commit": "0ffe8328ae20d6d33ca734549063b7d63e531786",
     "stage": "experimental",
     "cloud": false,
     "nw702": false,
-    "core": null,
+    "core": "1.153.0",
     "dependencies": [],
-    "release": "v0.3.0"
+    "release": "v0.3.0",
+    "downport": null
   },
   {
     "repo": "embed-webcomponent",
@@ -173,48 +187,52 @@
   {
     "repo": "launchpad-kpi",
     "branch": "standard",
-    "commit": "a3fcc8ad22630051936fd70d00e3736cba62962a",
+    "commit": "3aa118f10a91dc6ef04c07d4a337dbc3cfa8cdbf",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": "1.139.0"
+    "release": "1.139.0",
+    "downport": "c3a93c75611f1b5b06490a4c76dd18d62f124ad1"
   },
   {
     "repo": "lock-manager",
     "branch": "main",
-    "commit": "78dfd64bccabc4113c307d143855d43c150a145b",
+    "commit": "fada59fd9cfb08024688ec548a9fbe12d582e27b",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "66204bad62eb2ea670b57734247506aa4e960c6c"
   },
   {
     "repo": "mcp-app-endpoint",
     "branch": "main",
-    "commit": "2a124c6ae3eb10f8513e0d8367df69fb7aeef7f3",
+    "commit": "12846d18dafb2a040492f2d5326c6f4b22176b79",
     "stage": "experimental",
     "cloud": true,
     "nw702": false,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [
       "abap2UI5/headless-frontend"
     ],
-    "release": null
+    "release": null,
+    "downport": "98017ac9c208dedfa076a7cb78f223db3a444a8f"
   },
   {
     "repo": "rap-runtime",
     "branch": "main",
-    "commit": "c1755e433673d11a8537a44b433b9803ea0767e7",
+    "commit": "c2d99d32426b9bf5994c92a24ea6736cc32cac15",
     "stage": "experimental",
     "cloud": false,
     "nw702": false,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": null
   },
   {
     "repo": "ui-toolkit",
@@ -225,6 +243,7 @@
     "nw702": true,
     "core": "1.153.0",
     "dependencies": [],
-    "release": null
+    "release": null,
+    "downport": "94e8a732acbf45cbaa9e2b79bdc10ccd9d34d9d9"
   }
 ]
