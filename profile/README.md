@@ -4,6 +4,8 @@ Ready-to-use SAP tools, reusable UI components and integrations for [abap2UI5](h
 
 [Browser demos](#browser-demos) · [Apps](#apps) · [UI development](#ui-development) · [Embedding](#embedding) · [Integration](#integration) · [Installation](#installation)
 
+[Roadmap and pilot tests](https://github.com/abap2UI5-addons/.github/blob/main/ROADMAP.md) · [Compatibility inventory](https://github.com/abap2UI5-addons/.github/blob/main/releases/MATRIX.md)
+
 ## Browser demos
 
 | Try it | What to explore |
@@ -32,10 +34,10 @@ The four app demos use sample data in your browser. No SAP login is required. Re
 
 | Project | What it does | Get started |
 | --- | --- | --- |
-| [UI Toolkit](https://github.com/abap2UI5-addons/ui-toolkit) | Add popups, value helps, selection options and user layouts. | [Guide](https://abap2ui5-addons.github.io/ui-toolkit/guide) |
+| [UI Toolkit](https://github.com/abap2UI5-addons/ui-toolkit) | Add popups, value helps, selection options and user layouts. | [Guide](https://github.com/abap2UI5-addons/ui-toolkit#readme) |
 | [Custom Controls](https://github.com/abap2UI5-addons/custom-controls) | Add charts, scanners, editors and other controls with ABAP builder classes. | [Live demo](https://abap2ui5-addons.github.io/custom-controls/) |
 | [ABAP Cloud GUI](https://github.com/abap2UI5-addons/abap-cloud-gui) | Build report-style apps with selection screens, WRITE lists and ALV. | [Playground](https://abap2ui5-addons.github.io/abap-cloud-gui/playground) |
-| [RAP Runtime](https://github.com/abap2UI5-addons/rap-runtime) | Generate list reports and object pages from CDS views and annotations. | [Guide](https://abap2ui5-addons.github.io/rap-runtime/guide) |
+| [RAP Runtime](https://github.com/abap2UI5-addons/rap-runtime) | Generate list reports and object pages from CDS views and annotations. | [Guide](https://github.com/abap2UI5-addons/rap-runtime#readme) |
 | [Frontend Extension](https://github.com/abap2UI5-addons/customer-frontend-extension) | Load your own CSS, icon fonts, libraries and controls. | [Setup](https://github.com/abap2UI5-addons/customer-frontend-extension#installation) |
 
 ## Embedding
@@ -52,12 +54,12 @@ The four app demos use sample data in your browser. No SAP login is required. Re
 
 | Project | What it does | Get started |
 | --- | --- | --- |
-| [HTTP Connector](https://github.com/abap2UI5-addons/connector-http) | Call an app on another SAP system over HTTP. | [Guide](https://abap2ui5-addons.github.io/connector-http/guide) |
-| [RFC Connector](https://github.com/abap2UI5-addons/connector-rfc) | Call an app on another SAP system over RFC. | [Guide](https://abap2ui5-addons.github.io/connector-rfc/guide) |
-| [Launchpad KPI](https://github.com/abap2UI5-addons/launchpad-kpi) | Display a live value from an app on a Fiori launchpad tile. | [Guide](https://abap2ui5-addons.github.io/launchpad-kpi/guide) |
+| [HTTP Connector](https://github.com/abap2UI5-addons/connector-http) | Call an app on another SAP system over HTTP. | [Guide](https://github.com/abap2UI5-addons/connector-http#readme) |
+| [RFC Connector](https://github.com/abap2UI5-addons/connector-rfc) | Call an app on another SAP system over RFC. | [Guide](https://github.com/abap2UI5-addons/connector-rfc#readme) |
+| [Launchpad KPI](https://github.com/abap2UI5-addons/launchpad-kpi) | Display a live value from an app on a Fiori launchpad tile. | [Guide](https://github.com/abap2UI5-addons/launchpad-kpi#readme) |
 | [MCP App Endpoint](https://github.com/abap2UI5-addons/mcp-app-endpoint) | Let an AI agent operate an app with the current user’s authorizations. | [Usage](https://github.com/abap2UI5-addons/mcp-app-endpoint#usage) |
-| [Configuration Management](https://github.com/abap2UI5-addons/config-management) | Maintain framework settings in tables and change them at runtime. | [Guide](https://abap2ui5-addons.github.io/config-management/guide) |
-| [Lock Manager](https://github.com/abap2UI5-addons/lock-manager) | Keep SAP locks across HTTP requests in a stateless web app. | [Guide](https://abap2ui5-addons.github.io/lock-manager/guide) |
+| [Configuration Management](https://github.com/abap2UI5-addons/config-management) | Maintain framework settings in tables and change them at runtime. | [Guide](https://github.com/abap2UI5-addons/config-management#readme) |
+| [Lock Manager](https://github.com/abap2UI5-addons/lock-manager) | Keep SAP locks across HTTP requests in a stateless web app. | [Guide](https://github.com/abap2UI5-addons/lock-manager#readme) |
 
 ## Installation
 
