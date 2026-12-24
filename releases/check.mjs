@@ -31,8 +31,8 @@ function visit(name) {
 }
 for (const name of names) visit(name);
 const body = [
-  '# Installation baseline · 23 December 2026', '',
-  'Public source snapshots before the roadmap changes. This is an inventory. No combined SAP validation is claimed. Cloud and 702 record catalogue declarations. A dash means no declaration or no pin found. The release column is independent of the snapshot.', '',
+  '# Installation baseline · 24 December 2026', '',
+  'Includes the merged roadmap changes. The bundle check examines objects and ABAP syntax for UI Toolkit, Basis Tools, SQL Console, ABAP Cloud GUI, Admin Cockpit and Interface Monitor. Cloud checks exclude native SQL. SAP runtime compatibility remains unverified. Cloud and 702 record catalogue declarations. A dash means no declaration or no pin found. The release column is independent of the snapshot.', '',
   '| Source | Stage | Core lint ref | Cloud | 702 | Latest release | Install first |',
   '|---|---|---|---|---|---|---|',
   ...rows.map(r => '| [' + r.repo + '](https://github.com/abap2UI5-addons/' + r.repo + '/tree/' + r.commit + ') | ' + [r.stage, r.core || '—', r.cloud ? 'yes' : '—', r.nw702 ? 'yes' : '—', r.release || '—', r.dependencies.join(', ') || '—'].join(' | ') + ' |'),

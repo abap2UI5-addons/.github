@@ -15,7 +15,7 @@
   {
     "repo": "app-admin-cockpit",
     "branch": "main",
-    "commit": "e16c1ee30d747bf06a0fad12dce077d87b9fb51f",
+    "commit": "6c1bb68f6849ff0bbe1a5f888d0a5d5d204fa505",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
@@ -39,7 +39,7 @@
   {
     "repo": "app-interface-monitor",
     "branch": "main",
-    "commit": "bd6eb44fe883fbee6fc96ece22b184d3bb7ec364",
+    "commit": "13e89c49084c8077abcab4abed59daa78c1cc75f",
     "stage": "experimental",
     "cloud": true,
     "nw702": true,
@@ -63,7 +63,7 @@
   {
     "repo": "config-management",
     "branch": "main",
-    "commit": "55895f10b553697315c1aab7ff9f77583a4b1d80",
+    "commit": "b4094633b38bdfc4886dc981f8cbab18c13f0a2f",
     "stage": "unassessed",
     "cloud": false,
     "nw702": true,
@@ -140,7 +140,7 @@
   {
     "repo": "embed-teams",
     "branch": "main",
-    "commit": "03c04906725505b989b8cf26885277397164a28b",
+    "commit": "5347c69d56f184b8e99739620a4c612b069cd110",
     "stage": "prototype",
     "cloud": false,
     "nw702": true,
@@ -151,7 +151,7 @@
   {
     "repo": "embed-ui5-control",
     "branch": "main",
-    "commit": "94d722130a3c114ac280055f053ce44361810385",
+    "commit": "3bc2279657f4ef968b2fdef52b005f49474656f6",
     "stage": "experimental",
     "cloud": false,
     "nw702": false,
@@ -195,7 +195,7 @@
   {
     "repo": "mcp-app-endpoint",
     "branch": "main",
-    "commit": "786c4c1843a6852d22d5183b3e4f0d6e61d4d4ea",
+    "commit": "2a124c6ae3eb10f8513e0d8367df69fb7aeef7f3",
     "stage": "experimental",
     "cloud": true,
     "nw702": false,
@@ -219,11 +219,11 @@
   {
     "repo": "ui-toolkit",
     "branch": "main",
-    "commit": "c5ce28796af47fb71d4bfbec6ece95b40ee49ef9",
+    "commit": "f08e9fa2dbc3cfe20dcb6ea5cd3e3234d01c4e41",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "main",
+    "core": "1.153.0",
     "dependencies": [],
     "release": null
   }
