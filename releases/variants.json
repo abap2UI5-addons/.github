@@ -1,0 +1,41 @@
+{
+  "api": "cf8ca6123601e503d6aa040e6f4dfe2d374904d6",
+  "702": {
+    "core": "d96721487fa1b5d06773dc88e083977601136b88",
+    "ui-toolkit": "94e8a732acbf45cbaa9e2b79bdc10ccd9d34d9d9",
+    "app-basis-tools": "04baf569633017bef8ef79122521ef60d25647e2",
+    "app-sql-console": "08cea81e791e88dfbaf041a7a379fdc0b3c0fc58",
+    "abap-cloud-gui": "50455503187beb487230ec912350ecbc6f7a8d2b"
+  },
+  "standard-#z2ui5#": {
+    "core": "0ba8a1869b48fdcf1fbd7d21d484eb04d602bfa8",
+    "ui-toolkit": "9e7c46145e36ca0ceef1ef6cbc6808977f4cab53",
+    "app-basis-tools": "b785b9bdd777b8734d0c0972ccf0044e6a0eac2a",
+    "app-sql-console": "4377d112fadb62bdd5c607f92b8aed61dc61156a",
+    "abap-cloud-gui": "fffc8c4202af1cd9a146fec95f1c16e943a31922"
+  },
+  "702-#z2ui5#": {
+    "core": "c3817c52ba2a9b625e9b68734e12a2f370d961e8",
+    "ui-toolkit": "68f06c2c0d51ee1a811dc2b1eaa200026360472b",
+    "app-basis-tools": "fbfc3d21c560acf7cf9c6051c2144bf84a82aac3",
+    "app-sql-console": "1a7eedd04885d0e6c42f2c75bcfee3364a17ab37",
+    "abap-cloud-gui": "15c642eac760f3ac79f937733177b2df98e5c882"
+  },
+  "cloud-#z2ui5#": {
+    "core": "7f720adebf45707f90ce4b9cb1d643fd2e47c358",
+    "ui-toolkit": "50fd16fbf361f788a557af39470daffd9b1eeb44",
+    "app-basis-tools": "7151e1248b508d7086a3d7490c6e46027ab57c09",
+    "app-sql-console": "9bbb51aceff84b8dcba18d1c5d760b961c6be26f",
+    "abap-cloud-gui": "e73c352927633c54fb1f6bc86f5ddeaa477fc1a5"
+  },
+  "feat/job-finder": {
+    "core": "5ad2586a1e076d7875b5b48c7b62279ed4dd9f12",
+    "ui-toolkit": "e20a821008ebcfd47fc04c51fd176e5c290fa9fa",
+    "app-basis-tools": "85a7246338605e7321cb71d5f7cbdced4b8f4594"
+  },
+  "claude/exciting-goodall-7ikyun": {
+    "core": "5ad2586a1e076d7875b5b48c7b62279ed4dd9f12",
+    "ui-toolkit": "f08e9fa2dbc3cfe20dcb6ea5cd3e3234d01c4e41",
+    "app-basis-tools": "668eee3f76688d93d6126037285279220b67c37f"
+  }
+}

@@ -2,11 +2,11 @@
   {
     "repo": "abap-cloud-gui",
     "branch": "main",
-    "commit": "d34ce437bff8433c62c09b82a826a3c0aaf0da91",
+    "commit": "3ecdc0e40946bd99f31aae8307b12a85f79a30f9",
     "stage": "unassessed",
     "cloud": true,
     "nw702": true,
-    "core": "1.152.0",
+    "core": "1.153.0",
     "dependencies": [
       "abap2UI5-addons/ui-toolkit"
     ],

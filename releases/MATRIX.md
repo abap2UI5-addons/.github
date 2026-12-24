@@ -4,7 +4,7 @@ Includes the merged roadmap changes. The bundle check examines objects and ABAP 
 
 | Source | Stage | Core lint ref | Cloud | 702 | Latest release | Install first |
 |---|---|---|---|---|---|---|
-| [abap-cloud-gui](https://github.com/abap2UI5-addons/abap-cloud-gui/tree/d34ce437bff8433c62c09b82a826a3c0aaf0da91) | unassessed | 1.152.0 | yes | yes | v1.0.0 | abap2UI5-addons/ui-toolkit |
+| [abap-cloud-gui](https://github.com/abap2UI5-addons/abap-cloud-gui/tree/3ecdc0e40946bd99f31aae8307b12a85f79a30f9) | unassessed | 1.153.0 | yes | yes | v1.0.0 | abap2UI5-addons/ui-toolkit |
 | [app-admin-cockpit](https://github.com/abap2UI5-addons/app-admin-cockpit/tree/6c1bb68f6849ff0bbe1a5f888d0a5d5d204fa505) | unassessed | main | yes | yes | — | — |
 | [app-basis-tools](https://github.com/abap2UI5-addons/app-basis-tools/tree/bdc1bbeac6abf1037a74a28dfcded15faaa593e7) | unassessed | main | yes | yes | — | abap2UI5-addons/ui-toolkit |
 | [app-interface-monitor](https://github.com/abap2UI5-addons/app-interface-monitor/tree/13e89c49084c8077abcab4abed59daa78c1cc75f) | experimental | main | yes | yes | — | — |
