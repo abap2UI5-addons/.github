@@ -6,7 +6,7 @@ Use the [source inventory](releases/MATRIX.md) to choose a project and inspect i
 
 | Milestone | Exit condition |
 |---|---|
-| Shared foundation | A numbered toolkit release, pinned core, checked installation order, Standard and Cloud bundle builds, separate 702 checks |
+| Shared foundation | A shared abap2UI5 version across direct ABAP dependencies, checked installation order, Standard and Cloud bundle builds, separate 702 checks |
 | Pilot | A recorded clean install and upgrade on each claimed platform, a failed inbound IDoc recovered in a test client, three anonymised customer reports reconciled, Fiori V2 and V4 tested |
 | Adoption | A published toolkit demo, a customer-directory example, a reproducible bundle with release notes, feedback and an upgrade guide |
 
@@ -15,7 +15,7 @@ A prototype demonstrates feasibility. Experimental projects can change their int
 ## Installation and upgrades
 
 1. In a development client record the installed commits, package names, exits and transports. Export settings and variants before changing persistent formats. Check for name conflicts.
-2. Select a supported ABAP target in the project README. Install the matching framework tag with abapGit in its own package. For the proposed toolkit candidate use 1.153.0 on Cloud and Standard 7.50+, or 1.153.0-702 on older releases. Use the corresponding downported sources consistently.
+2. Select a supported ABAP target in the project README. Install the matching framework tag with abapGit in its own package. Use the matrix version on Cloud and Standard 7.50+, or its -702 tag on older releases. Use the corresponding downported sources consistently.
 3. Install external prerequisites and the required addons in [dependency order](releases/MATRIX.md). Keep packages separate. Activate after each import and run ABAP Unit. Check for inactive objects and unresolved references in ADT.
 4. For upgrades rehearse the same sequence on a copy. Compare saved layouts and variants before and after the import. Run the tests below under both administrator and restricted accounts. Transport the tested revisions together.
 5. On failure stop rollout. Restore the previous application, addon and framework revisions in reverse dependency order under change control. Restore migrated data from the verified backup if required. Repeat smoke tests before reopening access.

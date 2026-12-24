@@ -1,0 +1,35 @@
+name: Follow abap2UI5 releases
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Open or merge verified dependency updates
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: abap2ui5-core-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'abap2UI5-addons/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s releases
+      - if: github.event_name == 'workflow_dispatch' && !inputs.apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 releases/sync.py --audit
+      - if: github.event_name == 'schedule' || inputs.apply
+        env:
+          GH_TOKEN: ${{ secrets.DEPS_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "Missing DEPS_TOKEN"; exit 1; }
+          python3 releases/sync.py --apply

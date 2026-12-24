@@ -35,7 +35,7 @@ try {
       global:{files:'/src/**/*.*',exclude:version==='Cloud'?['/src/app-sql-console/02/']:[]},
       dependencies:[
         {url:'https://github.com/abapedia/steampunk-2305-api-intersect-702',folder:'/api-'+version,files:'/src/**/*.*'},
-        {url:'https://github.com/abap2UI5/abap2UI5',branch:'1.153.0',folder:'/core',files:'/src/0[0-2]/**/*.*'}
+        {url:'https://github.com/abap2UI5/abap2UI5',branch:pins.find(row => row.repo === 'ui-toolkit').core,folder:'/core',files:'/src/0[0-2]/**/*.*'}
       ],
       syntax:{version,errorNamespace:'^(Z|Y|LCL_|LIF_)'},
       rules:{check_syntax:true,check_ddic:true,parser_error:true,implement_methods:true,unknown_types:true}
